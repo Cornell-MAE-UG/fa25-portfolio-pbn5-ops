@@ -13,7 +13,7 @@ For our Fluid-Mechanical Dissection project, we took apart a twin window fan to 
 
 ## My contribution
 
-I helped lay out and document the parts of the fully disassembled twin window fan, including the two impellers, motor components, housing, grilles, and control board with its wiring.
+I helped lay out and document the parts of the fully disassembled twin window fan, including the two impellers, motor components, housing, grilles and control board with its wiring.
 
 Sam and I then removed one blade from an impeller, marked cut locations from root to tip, and sawed it into seven sections. This exposed the blade’s cross-sectional shape at several points so we could see how its geometry changed along its length.
 
