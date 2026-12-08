@@ -1,7 +1,7 @@
 ---
 image: /assets/sphero.png
 layout: project
-title: "The Fast and Sphereous"s
+title: "The Fast and Sphereous"
 
 description: MAE 3260 group teardown and analysis of a Sphero robot and its inductive charging dock
 technologies: [System Dynamics, Mechanical Engineering]
