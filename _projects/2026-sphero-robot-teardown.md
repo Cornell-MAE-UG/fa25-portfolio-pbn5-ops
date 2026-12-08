@@ -16,4 +16,5 @@ I examined the inductive charging dock and identified its flat spiral transmitte
 ## Team
 
 Liz Tipton, Panashe Nhenga, Michelle Paszek, and Ruofei Tong 
+[Download the full group report]({{ '/assets/MAE3260_FinalGroupWork_Writeup.docx' | relative_url }})
 
