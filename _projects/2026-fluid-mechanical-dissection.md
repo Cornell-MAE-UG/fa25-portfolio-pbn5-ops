@@ -9,7 +9,7 @@ technologies: [Fluid Mechanics, Mechanical Engineering]
 ---
 # Fluid-Mechanical Dissection
 
-For our Fluid-Mechanical Dissection project, we are taking apart a window fan to examine how the motor, blades, and housing work together to move air.
+For our Fluid-Mechanical Dissection project, we are taking apart a window fan to examine how the blades and housing work together to move air.
 
 
 
