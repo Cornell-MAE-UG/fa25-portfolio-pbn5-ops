@@ -1,6 +1,9 @@
 ---
 layout: project
 title: Fluid-Mechanical Dissection
+image: /assets/window-fan.png
+card_title: "Fluid Mechanics"
+
 description: Fluid-Mechanical Dissection project for MAE coursework
 technologies: [Fluid Mechanics, Mechanical Engineering]
 ---
