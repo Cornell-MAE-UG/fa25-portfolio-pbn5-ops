@@ -1,1 +1,75 @@
+---
+layout: project
+title: "4340 Steel Torque Wrench"
+description: "Design and analysis of a 600 in-lbf beam torque wrench for Cornell MAE 3270."
+technologies: [Fusion, ANSYS, Python, Gmsh]
+---
 
+## 1. Baseline design
+
+The goal was to design a 3/8-inch square-drive beam torque wrench that deflects at least 1.00 in at its rated torque of 600 in-lbf. The course baseline used M42 steel, a 16.00 in load arm, a 0.450 in handle width, and a 0.500 in thickness.
+
+### Hand calculations
+
+The applied force was \(F=T/L=600/16=37.50\) lbf. The rectangular section had a moment of inertia of \(I=bh^3/12=0.003797\) in⁴. With \(E=32.0\) Mpsi, the maximum nominal bending stress was \(T(h/2)/I=35.56\) ksi and the tip deflection was \(FL^3/(3EI)=0.4214\) in.
+
+For a 0.040 in edge crack, the estimated stress intensity was \(K_I=1.12\sigma\sqrt{\pi a}=14.12\) ksi√in. The fracture safety factor was \(15/14.12=1.06\). The strength and fatigue safety factors were 10.41 and 4.22. The baseline fell short of the deflection and fracture safety-factor requirements.
+
+### Baseline ANSYS comparison
+
+| Quantity | Hand calculation | ANSYS |
+| --- | ---: | ---: |
+| Lateral displacement at the load point | 0.4214 in | 0.467 in |
+| Peak longitudinal normal stress | 35.56 ksi | 96.2 ksi |
+
+ANSYS predicted 10.8% more displacement than the beam calculation. Flexibility at the head and twist in the drive can contribute to the difference because the hand model assumes a perfectly fixed beam root. The maximum ANSYS stress occurred at the drive–handle corner. The local stress concentration explains why the peak was 2.71 times the nominal bending stress.
+
+## 2. Improved design
+
+### CAD and material
+
+I modeled a 22.00 in drive-to-load distance, a 0.400 in handle width, a 0.500 in handle thickness, and a 0.375 in square drive in Fusion. The tapered shoulder transitions from the wider head to the narrow handle. The drive root has a 0.045 in fillet.
+
+I selected quenched-and-tempered AISI 4340 steel. I used \(E=29.0\) Mpsi, Poisson’s ratio of 0.29, a yield strength of 197 ksi, and fracture toughness of 72 ksi√in. I used 70 ksi for preliminary fully reversed fatigue screening. That fatigue value comes from a different 4340 condition, so the selected heat treatment still needs matching fatigue data.
+
+### Hand calculations for the exported geometry
+
+The intended drive orientation placed the handle in its more flexible bending direction. In the exported Fusion model the drive is along Y, so I applied the force along Z to produce torque about the drive axis. This bends the handle across its 0.500 in thickness.
+
+- **Applied force:** \(F=600/22=27.27\) lbf.
+- **Moment of inertia:** \(I=(0.400)(0.500)^3/12=0.004167\) in⁴.
+- **Nominal bending stress:** \(\sigma=600(0.250)/I=36.00\) ksi.
+- **Tip deflection:** 0.801 in for a uniform beam, or 0.697 in with the first inch modeled as rigid.
+- **Drive twist:** A square-bar torsion estimate adds about 0.042 in at the tip, giving two combined estimates of 0.739 in and 0.843 in.
+
+| Nominal handle check | Calculated safety factor | Required |
+| --- | ---: | ---: |
+| Yield | 5.47 | 2.00 |
+| Fracture from a 0.040 in edge crack | 5.04 | 2.00 |
+| Fully reversed fatigue, preliminary | 1.94 | 1.50 |
+
+These safety factors apply to the handle. The square drive requires a separate torsional fatigue check.
+
+### Improved-design finite-element analysis
+
+I analyzed the exported STEP using a Gmsh tetrahedral mesh and a Python linear-elastic solver. I fixed the four upper drive wall patches and the square end face, then applied a total force of 27.27 lbf along +Z at the handle tip. The fixed support covered the upper 0.400 in of the drive. The reaction balanced the applied force and the 600 in-lbf moment about the drive axis.
+
+| Improved-design result | Hand estimate | Independent FEM |
+| --- | ---: | ---: |
+| Tip displacement in the load direction | 0.739–0.843 in | 0.8285 in |
+| Peak longitudinal tensile stress | 36.00 ksi nominal | 52.8 ksi, nodal averaged |
+| Peak von Mises stress | 94.74 ksi, nominal drive torsion | 106.1 ksi, nodal averaged |
+| Sensitivity at rated torque | 0.00123–0.00141 in per in-lbf | 0.001381 in per in-lbf |
+
+The 6,524-element mesh predicted 0.8275 in of displacement, and the 13,795-element mesh predicted 0.8285 in, a change of about 0.12%. Peak stresses changed more with refinement because they were concentrated near the drive and shoulder. The fine-mesh von Mises result gives a local yield factor of approximately 1.86. The improved design deflected about 0.172 in less than the 1.00 in target. The improved-design values above are from the independent FEM model.
+
+### Weight, cost, and sustainability
+
+The STEP solid volume is 4.732 in³. At 0.284 lb/in³, the wrench body weighs about 1.34 lb. Using a screening price of $6.00/lb gives an estimated net steel cost of $8.06 before machining, heat treatment, and finishing. AISI 4340 is recyclable. Machining before hardening and finishing the critical dimensions afterward would help manage manufacturing effort. A protective finish would help limit corrosion in service.
+
+## 3. Reflection
+
+1. **Production considerations.** I would check grip comfort, scale readability, clearance in tight workspaces, corrosion protection, calibration drift, and behavior under overload.
+2. **Information needed.** I would need verified fatigue data for the finished steel, machining and heat-treatment quotes, drive tolerances, and a calibration procedure. I would also test physical parts under repeated torque.
+3. **How I would learn.** I would review torque-tool calibration standards through the engineering library, consult machinists and a heat-treatment supplier, and compare prototype measurements with the simulation.
+4. **Continuous learning.** I would track the assumptions behind each design decision and use test results to decide what to improve. This project showed how changing the drive orientation changes the handle’s bending stiffness and the wrench’s sensitivity.
