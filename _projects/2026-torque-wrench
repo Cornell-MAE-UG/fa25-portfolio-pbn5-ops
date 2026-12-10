@@ -23,7 +23,7 @@ For a 0.040 in edge crack, the estimated stress intensity was \(K_I=1.12\sigma\s
 | Peak longitudinal normal stress | 35.56 ksi | 96.2 ksi |
 
 ANSYS predicted 10.8% more displacement than the beam calculation. Flexibility at the head and twist in the drive can contribute to the difference because the hand model assumes a perfectly fixed beam root. The maximum ANSYS stress occurred at the drive–handle corner. The local stress concentration explains why the peak was 2.71 times the nominal bending stress.
-
+![Handwritten baseline torque wrench calculations and loading sketch]({{ '/assets/images/baseline-hand-calculations.webp' | relative_url }})
 ## 2. Improved design
 
 ### CAD and material
@@ -41,7 +41,7 @@ The intended drive orientation placed the handle in its more flexible bending di
 - **Nominal bending stress:** \(\sigma=600(0.250)/I=36.00\) ksi.
 - **Tip deflection:** 0.801 in for a uniform beam, or 0.697 in with the first inch modeled as rigid.
 - **Drive twist:** A square-bar torsion estimate adds about 0.042 in at the tip, giving two combined estimates of 0.739 in and 0.843 in.
-
+![Dimensioned Fusion sketch showing the 22-inch load arm and handle geometry]({{ '/assets/images/fusion-cad-dimensions.webp' | relative_url }})
 | Nominal handle check | Calculated safety factor | Required |
 | --- | ---: | ---: |
 | Yield | 5.47 | 2.00 |
@@ -60,6 +60,8 @@ I analyzed the exported STEP using a Gmsh tetrahedral mesh and a Python linear-e
 | Peak longitudinal tensile stress | 36.00 ksi nominal | 52.8 ksi, nodal averaged |
 | Peak von Mises stress | 94.74 ksi, nominal drive torsion | 106.1 ksi, nodal averaged |
 | Sensitivity at rated torque | 0.00123–0.00141 in per in-lbf | 0.001381 in per in-lbf |
+![Improved wrench load and fixed support locations]({{ '/assets/images/wrench-loads-support.png' | relative_url }})
+![Longitudinal normal stress contour from the independent finite-element analysis]({{ '/assets/images/improved-normal-stress.png' | relative_url }})
 
 The 6,524-element mesh predicted 0.8275 in of displacement, and the 13,795-element mesh predicted 0.8285 in, a change of about 0.12%. Peak stresses changed more with refinement because they were concentrated near the drive and shoulder. The fine-mesh von Mises result gives a local yield factor of approximately 1.86. The improved design deflected about 0.172 in less than the 1.00 in target. The improved-design values above are from the independent FEM model.
 
