@@ -1,13 +1,13 @@
 ---
 layout: project
 title: "4340 Steel Torque Wrench"
-description: "Design and analysis of a 600 in-lbf, 3/8-inch drive torque wrench for Cornell MAE 3270."
+description: "Design and analysis of a 600 in-lbf, 3/8-inch drive torque wrench"
 technologies: [Fusion, ANSYS, Finite Element Analysis]
 ---
 
 <h2>5.1 The Baseline Design</h2>
 
-<h3>5.1.1 Results</h3>
+
 
 <h4>1. Hand-calculation results</h4>
 
@@ -40,7 +40,7 @@ technologies: [Fusion, ANSYS, Finite Element Analysis]
   </tbody>
 </table>
 
-<h3>5.1.2 Questions</h3>
+
 
 <h4>1. How do the maximum normal stresses compare?</h4>
 
@@ -50,9 +50,9 @@ technologies: [Fusion, ANSYS, Finite Element Analysis]
 
 <p>ANSYS predicted 0.467 in of lateral displacement, 10.8% above the hand estimate of 0.4214 in. The idealized beam model treats the root as perfectly fixed. Drive twist and local flexibility at the head can contribute to the additional displacement in the FEM model.</p>
 
-<h2>5.2 Your Design</h2>
 
-<h3>5.2.1 Results</h3>
+
+
 
 <h4>1. CAD model and key dimensions</h4>
 
